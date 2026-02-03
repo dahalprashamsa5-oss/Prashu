@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Does Swesh love Prashu?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: radial-gradient(circle at top, #ffe3f2 0, #ffb3d9 35%, #ff7bb8 70%, #ff4b8a 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #2b2b2b;
+      padding: 16px;
+    }
+
+    .app-wrapper {
+      max-width: 520px;
+      width: 100%;
+    }
+
+    .title-banner {
+      text-align: center;
+      color: #fff;
+      margin-bottom: 10px;
+      text-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .title-banner h1 {
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+
+    .title-banner span {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      padding: 22px 22px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .corner-hearts {
+      position: absolute;
+      top: 8px;
+      right: 16px;
+      font-size: 22px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    h2 {
+      font-size: 20px;
+      color: #d81b60;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    /* Mini game: Find Prashu (tic-tac‑style grid) */
+    .game-intro {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 14px;
+      color: #555;
+    }
+
+    .find-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 10px auto 14px;
+      max-width: 300px;
+    }
+
+    .find-cell {
+      border-radius: 16px;
+      border: none;
+      padding: 16px 6px;
+      background: #ffe5f2;
+      cursor: pointer;
+      font-size: 14px;
+      text-align: center;
+      transition: transform 0.1s, box-shadow 0.15s, background 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .find-cell .love-icon {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+
+    .find-cell:hover {
+      background: #ffc2e0;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(216, 27, 96, 0.3);
+    }
+
+    .find-cell.correct {
+      background: #c8e6c9;
+      color: #1b5e20;
+    }
+
+    .find-cell.wrong {
+      background: #ffcccb;
+      color: #b71c1c;
+    }
+
+    .game-feedback {
+      text-align: center;
+      font-size: 14px;
+      min-height: 22px;
+      margin-bottom: 8px;
+      color: #555;
+    }
+
+    .primary-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 15px;
+      cursor: pointer;
+      background: #d81b60;
+      color: #fff;
+      display: block;
+      margin: 0 auto;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.15s;
+    }
+
+    .primary-btn:hover {
+      background: #ad1457;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(216, 27, 96, 0.35);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* Quiz section (same logic as before, slightly compact) */
+    .question-number {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #777;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .question-text {
+      font-size: 17px;
+      margin: 8px 0 16px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .option-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      background: #ffe5ec;
+      color: #444;
+      text-align: left;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.15s;
+    }
+
+    .option-btn:hover {
+      background: #ffc2d1;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(216, 27, 96, 0.25);
+    }
+
+    .option-btn.correct {
+      background: #c8e6c9;
+      color: #1b5e20;
+    }
+
+    .option-btn.wrong {
+      background: #ffcccb;
+      color: #b71c1c;
+    }
+
+    .feedback {
+      min-height: 22px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      color: #555;
+      text-align: center;
+    }
+
+    /* Valentine main question section */
+    .valentine-question {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      text-align: center;
+      color: #d81b60;
+    }
+
+    .valentine-buttons {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 10px;
+      min-height: 70px;
+    }
+
+    #yesBtn, #noBtn {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+
+    #yesBtn {
+      background: #ff4b8b;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(255, 75, 139, 0.4);
+    }
+
+    #yesBtn:hover {
+      background: #e91e63;
+      transform: translateY(-1px);
+    }
+
+    #noBtn {
+      background: #f5f5f5;
+      color: #555;
+      position: absolute;
+      font-size: 18px;
+      padding: 10px 28px;
+    }
+
+    #noBtn:hover {
+      background: #e0e0e0;
+    }
+
+    .valentine-note {
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+    }
+
+    /* Custom confirmation dialogue for “Yes” */
+    .confirm-layer {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    .confirm-box {
+      background: #fff;
+      padding: 18px 20px 16px;
+      border-radius: 18px;
+      max-width: 340px;
+      width: 88%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .confirm-title {
+      font-size: 18px;
+      color: #d81b60;
+      margin-bottom: 6px;
+    }
+
+    .confirm-text {
+      font-size: 14px;
+      margin-bottom: 14px;
+      color: #444;
+    }
+
+    .confirm-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .confirm-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 7px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .confirm-btn.primary {
+      background: #d81b60;
+      color: #fff;
+    }
+
+    .confirm-btn.secondary {
+      background: #eee;
+      color: #555;
+    }
+
+    .confirm-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Final “Swesh loves Pukku” ending */
+    .final-wrapper {
+      text-align: center;
+      padding-top: 12px;
+    }
+
+    .couple-scene {
+      position: relative;
+      margin: 8px auto 14px;
+      width: 220px;
+      height: 130px;
+    }
+
+    .half {
+      position: absolute;
+      bottom: 0;
+      width: 90px;
+      height: 110px;
+      border-radius: 60px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      font-size: 24px;
+      color: #fff;
+    }
+
+    .boy {
+      left: 10px;
+      background: linear-gradient(145deg, #7986cb, #3f51b5);
+      animation: slideBoy 1.2s forwards;
+    }
+
+    .girl {
+      right: 10px;
+      background: linear-gradient(145deg, #f06292, #ec407a);
+      animation: slideGirl 1.2s forwards;
+    }
+
+    .half span {
+      margin-bottom: 8px;
+    }
+
+    .heart-middle {
+      position: absolute;
+      left: 50%;
+      top: 35%;
+      transform: translate(-50%, -50%);
+      font-size: 32px;
+      animation: pulseHeart 1.5s infinite;
+    }
+
+    @keyframes slideBoy {
+      from {
+        transform: translateX(-40px);
+      }
+      to {
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideGirl {
+      from {
+        transform: translateX(40px);
+      }
+      to {
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes pulseHeart {
+      0% {
+        transform: translate(-50%, -50%) scale(0.9);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(0.9);
+      }
+    }
+
+    .final-main {
+      font-size: 18px;
+      color: #d81b60;
+      margin-bottom: 6px;
+    }
+
+    .final-sub {
+      font-size: 14px;
+      color: #444;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 20px 16px 18px;
+      }
+      .question-text {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <div class="title-banner">
+      <h1>Does Swesh love Prashu?</h1>
+      <span>Only one way to find out… 💘</span>
+    </div>
+
+    <div class="card">
+      <div class="corner-hearts">💖✨</div>
+
+      <!-- Section 1: Find Prashu mini-game -->
+      <div id="section-game" class="section active">
+        <h2>Mini game: Find Prashu</h2>
+        <p class="game-intro">
+          Somewhere in this grid, Prashu is hiding inside a love symbol.  
+          Tap until you find her. If you do, congratulations — Prashu can be yours. 😉
+        </p>
+
+        <div class="find-grid" id="find-grid"></div>
+        <div id="game-feedback" class="game-feedback"></div>
+        <button id="game-next" class="primary-btn" disabled>Continue ➜</button>
+      </div>
+
+      <!-- Section 2: Quiz (your original questions) -->
+      <div id="section-quiz" class="section">
+        <div class="question-number" id="q-number"></div>
+        <div class="question-text" id="q-text"></div>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="feedback"></div>
+        <button class="primary-btn" id="next-btn" disabled>Next ➜</button>
+      </div>
+
+      <!-- Section 3: Will you be my Valentine? -->
+      <div id="section-valentine" class="section">
+        <div class="valentine-question">Will you be my Valentine? 💘</div>
+
+        <div class="valentine-buttons">
+          <button id="yesBtn">Yes</button>
+          <button id="noBtn">No</button>
+        </div>
+
+        <div class="valentine-note">
+          Clicking <b>Yes</b> means serious commitment. Clicking <b>No</b>… good luck catching it. 😏
+        </div>
+        <div class="feedback" id="valentine-feedback"></div>
+      </div>
+
+      <!-- Section 4: Final screen -->
+      <div id="section-final" class="section">
+        <div class="final-wrapper">
+          <div class="couple-scene">
+            <div class="half boy"><span>Swesh</span></div>
+            <div class="half girl"><span>Pukku</span></div>
+            <div class="heart-middle">💗</div>
+          </div>
+          <div class="final-main">Swesh loves Pukku. 🥰</div>
+          <div class="final-sub">
+            Congratulations! You are officially booked for 14th February…  
+            and, honestly, for a lifetime. No refunds, no exchanges. 💍
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom confirm overlay (hidden by default) -->
+  <div id="confirm-layer" class="confirm-layer" style="display:none;">
+    <div class="confirm-box">
+      <div class="confirm-title">So you’re sure? 👀</div>
+      <div class="confirm-text">
+        This means commitment for a lifetime.  
+        Are you ready for unlimited drama, hugs, and Jerry cravings?
+      </div>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" class="confirm-btn secondary">Hmm, wait…</button>
+        <button id="confirm-okay" class="confirm-btn primary">Yes, I’m ready 💘</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- 1. Find Prashu mini-game ---------- */
+    const findGrid = document.getElementById("find-grid");
+    const gameFeedback = document.getElementById("game-feedback");
+    const gameNextBtn = document.getElementById("game-next");
+
+    const TOTAL_CELLS = 9;
+    const prashuIndex = Math.floor(Math.random() * TOTAL_CELLS);
+
+    for (let i = 0; i < TOTAL_CELLS; i++) {
+      const cell = document.createElement("button");
+      cell.className = "find-cell";
+      cell.innerHTML = `
+        <span class="love-icon">💌</span>
+        <span>${i === prashuIndex ? "Prashu" : "Not here"}</span>
+      `;
+      if (i !== prashuIndex) {
+        cell.querySelector("span:nth-child(2)").style.opacity = "0";
+      }
+      cell.addEventListener("click", () => {
+        if (i === prashuIndex) {
+          cell.classList.add("correct");
+          cell.innerHTML = `
+            <span class="love-icon">💘</span>
+            <span>Prashu</span>
+          `;
+          gameFeedback.textContent = "Congratulations, you found her. Prashu can be yours… maybe. 😌";
+          Array.from(document.querySelectorAll(".find-cell")).forEach(btn => (btn.disabled = true));
+          gameNextBtn.disabled = false;
+        } else {
+          cell.classList.add("wrong");
+          gameFeedback.textContent = "Nope. Wrong box, mister. Try again.";
+          cell.disabled = true;
+        }
+      });
+      findGrid.appendChild(cell);
+    }
+
+    /* ---------- 2. Quiz logic ---------- */
+    const questions = [
+      {
+        text: "Where did we have our first date?",
+        options: ["नगरकोट", "Changu Narayan", "Basantapur", "Swayambhu"],
+        correctIndex: 3
+      },
+      {
+        text: "When is our anniversary?",
+        options: ["10th of April", "11th of April", "12th of April", "9th of April"],
+        correctIndex: 1
+      },
+      {
+        text: "What is my favourite dessert?",
+        options: ["Ice cream", "Cheesecake", "Chocolate", "Jerry"],
+        correctIndex: 3
+      },
+      {
+        text: "I love when you call me…",
+        options: ["pukku", "pukulu", "mayalu", "prashu"],
+        correctIndex: 1
+      }
+    ];
+
+    const savageLines = [
+      "Stupid, I'm gonna beat you. 😤",
+      "You don't even know this much? 🙄",
+      "Five years of relationship and THIS is the level of knowledge you have? 🤦‍♀️"
+    ];
+
+    const niceLines = [
+      "Perfect. 😌",
+      "Nice, good job! 😏",
+      "Okay fine, you know me… for now. 😉"
+    ];
+
+    let currentQuestion = 0;
+    let answered = false;
+
+    const sectionGame = document.getElementById("section-game");
+    const sectionQuiz = document.getElementById("section-quiz");
+    const sectionValentine = document.getElementById("section-valentine");
+    const sectionFinal = document.getElementById("section-final");
+
+    const qNumberEl = document.getElementById("q-number");
+    const qTextEl = document.getElementById("q-text");
+    const optionsEl = document.getElementById("options");
+    const feedbackEl = document.getElementById("feedback");
+    const nextBtn = document.getElementById("next-btn");
+
+    gameNextBtn.addEventListener("click", () => {
+      sectionGame.classList.remove("active");
+      sectionQuiz.classList.add("active");
+      loadQuestion();
+    });
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      qNumberEl.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+      qTextEl.textContent = q.text;
+      optionsEl.innerHTML = "";
+      feedbackEl.textContent = "";
+      nextBtn.disabled = true;
+      answered = false;
+
+      q.options.forEach((opt, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => handleAnswer(btn, index));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(button, index) {
+      if (answered) return;
+      answered = true;
+
+      const q = questions[currentQuestion];
+      const optionButtons = document.querySelectorAll(".option-btn");
+
+      optionButtons.forEach(btn => {
+        btn.disabled = true;
+      });
+
+      if (index === q.correctIndex) {
+        button.classList.add("correct");
+        const nice = niceLines[Math.floor(Math.random() * niceLines.length)];
+        feedbackEl.textContent = nice;
+      } else {
+        button.classList.add("wrong");
+        const correctBtn = optionButtons[q.correctIndex];
+        if (correctBtn) correctBtn.classList.add("correct");
+        const savage = savageLines[Math.floor(Math.random() * savageLines.length)];
+        feedbackEl.textContent = savage;
+      }
+      nextBtn.disabled = false;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        loadQuestion();
+      } else {
+        sectionQuiz.classList.remove("active");
+        sectionValentine.classList.add("active");
+      }
+    });
+
+    /* ---------- 3. Valentine yes/no behaviour ---------- */
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const valentineFeedback = document.getElementById("valentine-feedback");
+
+    const confirmLayer = document.getElementById("confirm-layer");
+    const confirmCancel = document.getElementById("confirm-cancel");
+    const confirmOkay = document.getElementById("confirm-okay");
+
+    function moveNoButton() {
+      const container = document.querySelector(".valentine-buttons");
+      const rect = container.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = rect.width - btnRect.width;
+      const maxY = rect.height - btnRect.height;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNoButton();
+      valentineFeedback.textContent =
+        "You really tried to press No? Stupid, I'm gonna beat you. You don't even know this much. 😤";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      confirmLayer.style.display = "flex";
+    });
+
+    confirmCancel.addEventListener("click", () => {
+      confirmLayer.style.display = "none";
+      valentineFeedback.textContent =
+        "See? Even your finger is scared of commitment. Try again, brave boy. 😏";
+    });
+
+    confirmOkay.addEventListener("click", () => {
+      confirmLayer.style.display = "none";
+      sectionValentine.classList.remove("active");
+      sectionFinal.classList.add("active");
+    });
+  </script>
+</body>
+</html>
